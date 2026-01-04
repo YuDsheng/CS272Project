@@ -1,0 +1,23 @@
+#!/bin/bash
+#SBATCH -J clip              ##作业名称
+#SBATCH -p bme_gpu         ##作业申请的分区名称
+#SBATCH -N 1                        ##作业申请的节点数
+#SBATCH -n 16
+#SBATCH --gres=gpu:1          ##1代表申请1块GPU卡
+#SBATCH --error=%j.log
+#SBATCH --output=%j.out
+#SBATCH --time=120:00:00
+#SBATCH --exclude=bme_gpu[01,02,09]
+#SBATCH --mem 80G
+
+nvidia-smi
+
+cd $HOME
+source ~/.bashrc
+conda activate dl_venv
+cd /home_data/home/yudsh2023/code/Project
+
+
+# ... 前面的环境配置 ...
+
+python run_ablations.py
